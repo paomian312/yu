@@ -6,29 +6,38 @@ log-level: info
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01 - xiaohe
   type: vless
-  server: 95.129.232.184
+  server: frame47.northcreek.top
   port: 443
-  uuid: 749f5705-2df3-4c3f-aee4-16dbf9c9d42e
+  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: global.prem-ai.shop
+  servername: frame47.northcreek.top
   network: ws
   ws-opts:
-    path: /gateway/v1/ws/7b101e2ddcdc731ab25531e04f964444
+    path: /api/frame/f47-nl
     headers:
-      Host: global.prem-ai.shop
+      Host: frame47.northcreek.top
+- name: 🇷🇺 俄罗斯 (Russia) 02 - xiaohe
+  type: ss
+  server: 130.49.189.158
+  port: 43558
+  cipher: chacha20-ietf-poly1305
+  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
+  udp: true
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
   - 🇷🇺 俄罗斯 (Russia) 01 - xiaohe
+  - 🇷🇺 俄罗斯 (Russia) 02 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
   interval: 300
   proxies:
   - 🇷🇺 俄罗斯 (Russia) 01 - xiaohe
+  - 🇷🇺 俄罗斯 (Russia) 02 - xiaohe
 rules:
 - MATCH,PROXIES
